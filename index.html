@@ -412,7 +412,7 @@ main{
 
   <!-- REGRAS -->
   <section class="section active" id="tab-regras">
-    <div class="section-intro">As minhas regras de investimento, escritas por mim à medida que o livro me dá razões — ou motivos — para as fixar.</div>
+    <div class="section-intro">As minhas regras de investimento, fixadas à medida que o livro me dá razões — ou motivos — para as fixar.</div>
     <div class="section-intro"><span class="status-tag" style="margin-left:0">em desenvolvimento</span> Todas as regras ficam em revisão até ao fim do livro. Podem ser ajustadas, juntadas ou retiradas.</div>
 
     <div class="chapter open" id="regra-1">
@@ -486,11 +486,6 @@ main{
       </div>
     </div>
 
-    <div class="add-row">
-      <input type="text" id="regra-input" placeholder="Escrever uma nova regra...">
-      <button onclick="addItem('regras')">Guardar</button>
-    </div>
-    <div id="regras-list"></div>
   </section>
 
   <!-- RESUMOS -->
@@ -704,10 +699,10 @@ main{
 </div>
 
 <script>
-let store = { regras: [], citacoes: [] };
+let store = { citacoes: [] };
 
 async function loadStore(){
-  for(const key of ['regras','citacoes']){
+  for(const key of ['citacoes']){
     try{
       const res = await window.storage.get(key);
       store[key] = res ? JSON.parse(res.value) : [];
@@ -715,7 +710,6 @@ async function loadStore(){
       store[key] = [];
     }
   }
-  render('regras');
   render('citacoes');
 }
 
@@ -731,7 +725,7 @@ function render(key){
   const list = document.getElementById(key + '-list');
   if(!list) return;
   if(store[key].length === 0){
-    list.innerHTML = '<div class="empty">'+(key==='regras' ? 'Ainda sem regras. A primeira surge quando um capítulo te convencer de algo.' : 'Ainda sem citações guardadas.')+'</div>';
+    list.innerHTML = '<div class="empty">'+'Ainda sem citações guardadas.'+'</div>';
     return;
   }
   if(key === 'citacoes'){
@@ -762,7 +756,7 @@ function escapeHtml(s){
 }
 
 async function addItem(key){
-  const inputId = key === 'regras' ? 'regra-input' : 'citacao-input';
+  const inputId = 'citacao-input';
   const input = document.getElementById(inputId);
   const val = input.value.trim();
   if(!val) return;
@@ -791,9 +785,6 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
 });
 
-document.getElementById('regra-input').addEventListener('keydown', (e) => {
-  if(e.key === 'Enter') addItem('regras');
-});
 document.getElementById('citacao-input').addEventListener('keydown', (e) => {
   if(e.key === 'Enter') addItem('citacoes');
 });
