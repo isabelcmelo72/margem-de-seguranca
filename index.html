@@ -216,7 +216,7 @@ main{
   transition:max-height 0.3s ease;
   border-top:1px solid var(--line);
 }
-.chapter.open .chapter-body{max-height:2400px;}
+.chapter.open .chapter-body{max-height:5000px;}
 .chapter-body-inner{padding:14px 16px 18px 16px;}
 
 .subhead{
@@ -470,6 +470,22 @@ main{
       </div>
     </div>
 
+    <div class="chapter" id="regra-3">
+      <div class="chapter-head" onclick="toggleChapter('regra-3')">
+        <span class="num">Regra 03</span>
+        <div class="head-text">
+          <div class="chap-title">Decide quanto pões em ações antes de o mercado te testar</div>
+          <div class="chap-tag">A divisão decide-se a frio · Cap. 4</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-body-inner">
+          <p>O perfil pode evoluir porque aprendeste, não porque te assustaste ou entusiasmaste.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="add-row">
       <input type="text" id="regra-input" placeholder="Escrever uma nova regra...">
       <button onclick="addItem('regras')">Guardar</button>
@@ -581,8 +597,52 @@ main{
       </div>
     </div>
 
+    <div class="chapter" id="chap-4">
+      <div class="chapter-head" onclick="toggleChapter('chap-4')">
+        <span class="num">Cap. 04</span>
+        <div class="head-text">
+          <div class="chap-title">O investidor defensivo</div>
+          <div class="chap-tag">Quanto pôr em ações, e quem decide isso</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-body-inner">
+          <div class="subhead">O essencial</div>
+          <p>Decide quanto pões em ações antes de o mercado te testar.</p>
+          <p>A divisão depende mais da tua vida do que da idade. Graham: 25% a 75% em ações, o resto em obrigações (empréstimos a um Estado ou empresa, que pagam juros) ou dinheiro.</p>
+
+          <div class="subhead">Comentário do Zweig</div>
+          <p><strong>Defensivo</strong></p>
+          <ul class="scheme">
+            <li><span class="label">Exige</span><span>Pouco tempo, muito sangue-frio</span></li>
+            <li><span class="label">Faz</span><span>Monta uma carteira simples e mantém-na</span></li>
+            <li><span class="label">Risco</span><span>Largar o plano numa queda ou euforia</span></li>
+          </ul>
+          <p><strong>Empreendedor</strong></p>
+          <ul class="scheme">
+            <li><span class="label">Exige</span><span>Tempo, estudo e acompanhamento</span></li>
+            <li><span class="label">Faz</span><span>Escolhe e vigia os investimentos</span></li>
+            <li><span class="label">Risco</span><span>Confundir atividade com competência</span></li>
+          </ul>
+          <p>Nenhum é mais inteligente. Podem combinar-se.</p>
+          <p><em>Nota da Claude: os riscos são formulação minha, não do Zweig.</em></p>
+
+          <div class="subhead">O que envelheceu</div>
+          <p>Os produtos, impostos e taxas dos EUA. E as obrigações nem sempre protegem: em 2022 caíram com as ações.</p>
+
+          <div class="subhead">O que é atemporal</div>
+          <p>O nosso comportamento é um risco. Os imprevistos chegam em qualquer idade. Decidir a frio.</p>
+
+          <div class="subhead">Aplicação prática</div>
+          <p>Escrever a divisão e revê-la em datas fixas. Corrigir primeiro com dinheiro novo.</p>
+          <p><em>Reflexão nossa:</em> o perfil pode evoluir porque aprendeste, não porque te assustaste ou entusiasmaste.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="placeholder-chapter">
-      <span class="num">Cap. 04+</span>
+      <span class="num">Cap. 05+</span>
       <span class="txt">à espera da leitura</span>
     </div>
   </section>
@@ -590,7 +650,11 @@ main{
   <!-- BUFFETT -->
   <section class="section" id="tab-buffett">
     <div class="section-intro">Onde as ideias do Graham se tornaram prática — e onde o Buffett se afastou dele.</div>
-    <div class="empty">Ainda por preencher. Vai crescendo à medida que os capítulos trazem pontos de contacto (ou de rutura) com a forma como o Buffett investiu.</div>
+    <div class="entry">
+      <div class="entry-num">Cap. 04</div>
+      <div class="entry-title">Para lá do limite do Graham</div>
+      <div class="entry-body"><p>Para o dinheiro que vai deixar à mulher, Buffett indicou 10% em obrigações do Estado de curto prazo e 90% num fundo barato que segue o índice S&amp;P 500 (as 500 grandes empresas dos EUA). Ultrapassa o máximo de 75% em ações do Graham. É um caso concreto, não uma receita para todos.</p></div>
+    </div>
   </section>
 
   <!-- APLICAÇÃO -->
@@ -613,11 +677,22 @@ main{
       <div class="entry-title">Lucros ou preço: de onde veio o retorno</div>
       <div class="entry-body"><p>Para cada posição, separar o retorno que veio de os lucros crescerem do que veio de as pessoas pagarem mais por cada euro de lucro. Aplicar sobretudo aos ETFs e à exposição a semicondutores, onde os últimos anos foram fortes.</p></div>
     </div>
+
+    <div class="entry">
+      <div class="entry-num">Cap. 04</div>
+      <div class="entry-title">Num dia de más notícias</div>
+      <div class="entry-body"><p>Não decidir a quente, confirmar os factos e escrever o que me faria vender ou ficar.</p></div>
+    </div>
   </section>
 
   <!-- CITAÇÕES -->
   <section class="section" id="tab-citacoes">
     <div class="section-intro">Frases para voltar a ler quando o mercado estiver a mexer com a cabeça, não com a razão.</div>
+    <div class="quote-item">
+      <span class="mark">&ldquo;</span>
+      <div class="qtext">Investir ativamente cansa a cabeça. Investir passivamente põe à prova as emoções.</div>
+      <div class="qmeta"><span class="qsource">Ideia de Charles Ellis, por outras palavras · Cap. 4</span></div>
+    </div>
     <div class="add-row">
       <input type="text" id="citacao-input" placeholder="Escrever uma citação...">
       <button onclick="addItem('citacoes')">Guardar</button>
