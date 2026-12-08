@@ -293,58 +293,6 @@ main{
   border:1px dashed var(--line);
 }
 
-/* Add form (regras / citações) */
-.add-row{
-  display:flex;
-  gap:8px;
-  margin-bottom:16px;
-}
-.add-row input{
-  flex:1;
-  font-family:'Source Serif 4', serif;
-  font-size:14px;
-  padding:10px 12px;
-  border:1px solid var(--line);
-  background:var(--card);
-  color:var(--ink);
-}
-.add-row input:focus{outline:2px solid var(--forest-2); outline-offset:1px;}
-.add-row button{
-  font-family:'IBM Plex Mono', monospace;
-  font-size:12px;
-  letter-spacing:0.04em;
-  background:var(--forest);
-  color:var(--paper);
-  border:none;
-  padding:0 16px;
-  cursor:pointer;
-}
-.add-row button:active{background:var(--forest-2);}
-
-.list-item{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-left:3px solid var(--brass);
-  padding:12px 14px;
-  margin-bottom:8px;
-  font-size:14.5px;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:10px;
-}
-.list-item .txt{flex:1;}
-.list-item .del{
-  font-family:'IBM Plex Mono', monospace;
-  font-size:11px;
-  color:var(--rule);
-  background:none;
-  border:none;
-  cursor:pointer;
-  padding:2px 4px;
-  flex-shrink:0;
-}
-
 .quote-item{
   background:var(--card);
   border:1px solid var(--line);
@@ -688,90 +636,12 @@ main{
       <div class="qtext">Investir ativamente cansa a cabeça. Investir passivamente põe à prova as emoções.</div>
       <div class="qmeta"><span class="qsource">Ideia de Charles Ellis, por outras palavras · Cap. 4</span></div>
     </div>
-    <div class="add-row">
-      <input type="text" id="citacao-input" placeholder="Escrever uma citação...">
-      <button onclick="addItem('citacoes')">Guardar</button>
-    </div>
-    <div id="citacoes-list"></div>
   </section>
 
 </main>
 </div>
 
 <script>
-let store = { citacoes: [] };
-
-async function loadStore(){
-  for(const key of ['citacoes']){
-    try{
-      const res = await window.storage.get(key);
-      store[key] = res ? JSON.parse(res.value) : [];
-    }catch(e){
-      store[key] = [];
-    }
-  }
-  render('citacoes');
-}
-
-async function saveStore(key){
-  try{
-    await window.storage.set(key, JSON.stringify(store[key]));
-  }catch(e){
-    console.error('Erro a guardar', key, e);
-  }
-}
-
-function render(key){
-  const list = document.getElementById(key + '-list');
-  if(!list) return;
-  if(store[key].length === 0){
-    list.innerHTML = '<div class="empty">'+'Ainda sem citações guardadas.'+'</div>';
-    return;
-  }
-  if(key === 'citacoes'){
-    list.innerHTML = store[key].map((item, i) => `
-      <div class="quote-item">
-        <span class="mark">&ldquo;</span>
-        <div class="qtext">${escapeHtml(item)}</div>
-        <div class="qmeta">
-          <span class="qsource">registada</span>
-          <button class="del" onclick="removeItem('${key}', ${i})">remover</button>
-        </div>
-      </div>
-    `).join('');
-  } else {
-    list.innerHTML = store[key].map((item, i) => `
-      <div class="list-item">
-        <span class="txt">${escapeHtml(item)}</span>
-        <button class="del" onclick="removeItem('${key}', ${i})">remover</button>
-      </div>
-    `).join('');
-  }
-}
-
-function escapeHtml(s){
-  const d = document.createElement('div');
-  d.textContent = s;
-  return d.innerHTML;
-}
-
-async function addItem(key){
-  const inputId = 'citacao-input';
-  const input = document.getElementById(inputId);
-  const val = input.value.trim();
-  if(!val) return;
-  store[key].push(val);
-  input.value = '';
-  render(key);
-  await saveStore(key);
-}
-
-async function removeItem(key, index){
-  store[key].splice(index, 1);
-  render(key);
-  await saveStore(key);
-}
-
 function toggleChapter(id){
   document.getElementById(id).classList.toggle('open');
 }
@@ -785,11 +655,6 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
 });
 
-document.getElementById('citacao-input').addEventListener('keydown', (e) => {
-  if(e.key === 'Enter') addItem('citacoes');
-});
-
-loadStore();
 </script>
 </body>
 </html>
